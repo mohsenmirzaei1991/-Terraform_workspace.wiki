@@ -6,21 +6,30 @@ Solution
 Log in to the lab server using the credentials provided:
 
 ssh cloud_user@<Terraform-Controller>
+
 In a web browser, log in to the AWS Management Console using the credentials provided.
 
-Clone Terraform Code and Switch to the Proper Directory
+#3Clone Terraform Code and Switch to the Proper Directory
 Clone the required code from the provided repository:
 
 git clone https://github.com/linuxacademy/content-hashicorp-certified-terraform-associate-foundations.git
+
 Switch to the directory where the code is located:
 
 cd content-hashicorp-certified-terraform-associate-foundations/section4-lesson3/
+
+
+
 List the files in the directory:
 
 ls
+
+
 The files in the directory should include main.tf and network.tf. These files basically use the ${terraform.workspace} variable to create parallel environments and decide which region the deployment occurs in, depending on the workspace you're in.
 
 Create a New Workspace
+
+
 Check that no workspace other than the default one currently exists:
 
 terraform workspace list
@@ -31,40 +40,58 @@ Note: When you use the terraform workspace list command to view the existing wor
 Create a new workspace named test:
 
 terraform workspace new test
+
+
 You will be automatically switched into the newly created test workspace upon successful completion. However, you can confirm this using the terraform workspace list command if you'd like.
 
 Deploy Infrastructure in the Test Workspace and Confirm Deployment via AWS
 In the test workspace, initialize the working directory and download the required providers:
 
 terraform init
+
+
+
 View the contents of the main.tf file using the cat command:
 
 cat main.tf
 Note the configurations in the main.tf code, particularly:
 
+
 AWS is the selected provider.
 If the code is deployed on the default workspace, the resources will be deployed in the us-east-1 region.
 If the code is deployed on any other workspace, the resources will be deployed in the us-west-2 region.
 In the code creating the EC2 virtual machine, we have embedded the $terraform.workspace variable in the Name attribute, so we can easily distinguish those resources when they are created within their respective workspaces by their name: <workspace name>-ec2.
+
+
 View the contents of the network.tf file:
 
 cat network.tf
+
+
+
 Note the configurations in the network.tf code, particularly:
 
-In the code creating the security group resource, we have embedded the $terraform.workspace variable in the Name attribute, so we can easily distinguish those resources when they are created within their respective workspaces by their name: <workspace name>-securitygroup.
+In the code creating the security group resource, we have embedded the $terraform.workspace variable in the Name attribute, so we can easily 
+distinguish those resources when they are created within their respective workspaces by their name: <workspace name>-securitygroup.
+
+
 Deploy the code in the test workspace:
 
 terraform apply --auto-approve
+
 Note: The --auto-approve flag will prevent Terraform from prompting you to enter yes explicitly before it deploys the code.
 
 Once the code has executed successfully, confirm that Terraform is tracking resources in this workspace:
 
 terraform state list
+
 There should be a number of resources being tracked, including the resources spun up by the code just deployed.
 
 Switch over to the default workspace:
 
 terraform workspace select default
+
+
 Confirm that Terraform is currently not tracking any resources in this workspace, as nothing has been deployed:
 
 terraform state list
@@ -83,6 +110,7 @@ Deploy Infrastructure in the Default Workspace and Confirm Deployment via AWS
 Back in the CLI, verify that you are still within the default workspace:
 
 terraform workspace list
+
 Again, the asterisk (*) prepended to the name confirms you are in the default workspace.
 
 Deploy the code again, this time in the default workspace:
